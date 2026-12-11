@@ -1,6 +1,7 @@
-import gi
 import asyncio
 import json
+
+import gi
 
 gi.require_version("Gst", "1.0")
 
@@ -24,16 +25,35 @@ camera_info = {
         "framerate": 30,
         "port": 5002,
     },
+    "camera3": {
+        "device": "/dev/null",
+        "width": 1920,
+        "height": 1080,
+        "framerate": 30,
+        "port": 5003,
+    },
+    "camera4": {
+        "device": "/dev/null",
+        "width": 1920,
+        "height": 1080,
+        "framerate": 30,
+        "port": 5004,
+    },
 }
 
 """
+USB Camera Paths
+
 Laptop:
 - Back Left:  /dev/v4l/by-path/pci-0000:00:14.0-usbv2-0:3:1.0-video-index2
 - Front Left: /dev/v4l/by-path/pci-0000:00:14.0-usbv2-0:5:1.0-video-index2
 - Right:      /dev/v4l/by-path/pci-0000:00:14.0-usbv2-0:4:1.0-video-index2
 
 Raspberry Pi 5:
-- Top Left: /dev/v4l/by-path/platform-xhci-hcd.1-usbv2-0:1:1.0-video-index2
+- Top Left:     /dev/v4l/by-path/platform-xhci-hcd.1-usbv2-0:1:1.0-video-index2
+- Top Right:    /dev/v4l/by-path/platform-xhci-hcd.0-usbv2-0:2:1.0-video-index2
+- Bottom Left:  /dev/v4l/by-path/platform-xhci-hcd.0-usbv2-0:1:1.0-video-index2
+- Bottom Right: /dev/v4l/by-path/platform-xhci-hcd.1-usbv2-0:2:1.0-video-index2
 """
 
 outgoing_data = {

@@ -1,7 +1,10 @@
-import gi
+#!/usr/bin/env python3
+
 import asyncio
-import evdev
 import json
+
+import gi
+import evdev
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Gst", "1.0")
@@ -105,10 +108,10 @@ class ClientPipeline:
         bus = self.pipeline.get_bus()
         bus.add_signal_watch()
         bus.connect("message", self.on_message)
-
+        
         while True:
             result = self.pipeline.set_state(Gst.State.PLAYING)
-
+            
             if result == Gst.StateChangeReturn.SUCCESS or result == Gst.StateChangeReturn.ASYNC:
                 print(f"Connected to pipeline on {server_host}:{self.port}")
 
